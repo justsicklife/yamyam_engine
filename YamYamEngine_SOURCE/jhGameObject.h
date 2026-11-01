@@ -1,10 +1,21 @@
 #pragma once
 #include "CommonInclude.h"
 #include "jhComponent.h"
+//#include "jhObject.h"
 
 namespace jh {
 	class GameObject {
 	public :
+		//friend void object::Destory(GameObject* obj);
+
+		enum class eState
+		{
+			Active,
+			Paused,
+			Dead,
+			End
+		};
+
 		GameObject();
 		~GameObject();
 
@@ -36,10 +47,25 @@ namespace jh {
 			}
 			return component;
 		}
+
+		eState GetActive() { return mState; }
+
+		void SetActive(bool power) {
+			if (power == true)
+				mState = eState::Active;
+			else if (power == false)
+				mState = eState::Paused;
+		}
+
+		void Death() {
+			mState = eState::Dead;
+		}
+
 	private:
 		void initializeTransform();
 
 	private:
+		eState mState;
 		std::vector<Component*> mComponents;
 	};
 

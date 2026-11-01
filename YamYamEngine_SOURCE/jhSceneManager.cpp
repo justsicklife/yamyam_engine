@@ -53,4 +53,9 @@ namespace jh
 			iter.second = nullptr;
 		}
 	}
+
+	void SceneManager::Destroy()
+	{
+		mActiveScene->Destroy();
+	}
 }

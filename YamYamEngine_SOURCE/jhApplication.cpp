@@ -33,6 +33,8 @@ namespace jh {
 		Update();
 		LateUpdate();
 		Render();
+
+		Destory();
 	}
 
 	void Application::Update() {
@@ -55,6 +57,10 @@ namespace jh {
 		SceneManager::Render(mBackHdc);
 
 		copyRenderTarget(mBackHdc,mHdc);
+	}
+
+	void Application::Destory() {
+		SceneManager::Destroy();
 	}
 
 	// 잔상 안남게 지우기

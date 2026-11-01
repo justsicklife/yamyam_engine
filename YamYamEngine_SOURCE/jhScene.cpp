@@ -69,6 +69,16 @@ namespace jh {
 			layer->Render(hdc);
 		}
 	}
+	void Scene::Destroy() {
+		for (Layer* layer : mLayers)
+		{
+			if (layer == nullptr) {
+				continue;
+			}
+
+			layer->Destory();
+		}
+	}
 
 	void Scene::AddGameObject(GameObject* gameObj, enums::eLayerType type)
 	{

@@ -14,6 +14,7 @@ namespace jh {
 		virtual void Update();
 		virtual void LateUpdate();
 		virtual void Render(HDC hdc);
+		virtual void Destory();
 
 		void AddGameObject(GameObject* gameObject);
 
@@ -21,4 +22,6 @@ namespace jh {
 		//eLayerType mType;
 		std::vector<GameObject*> mGameObjects;
 	};
+
+	typedef std::vector<GameObject*>::iterator GameObjectIter;
 }

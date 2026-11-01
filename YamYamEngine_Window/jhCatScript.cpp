@@ -4,6 +4,7 @@
 #include "jhTime.h"
 #include "jhGameObject.h"
 #include "jhAnimator.h"
+#include "jhObject.h"
 
 namespace jh {
 	CatScript::CatScript()
@@ -11,6 +12,7 @@ namespace jh {
 		, mAnimator(nullptr)
 		, mTime(0.0f)
 		, mDirection(eDirection::End)
+		, mDeathTime(0.0f)
 	{
 	}
 	CatScript::~CatScript()
@@ -21,6 +23,11 @@ namespace jh {
 	}
 	void CatScript::Update()
 	{
+		mDeathTime += Time::DeltaTime();
+		if (mDeathTime > 6.0f) {
+			object::Destory(GetOwner());
+		}
+
 		if (mAnimator == nullptr) {
 			mAnimator = GetOwner()->GetComponent<Animator>();
 		}

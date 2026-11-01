@@ -17,7 +17,12 @@ namespace jh {
 
 		void Render();
 		
+
+		// 게임이 종료되면 다없앰
 		void Release();
+
+		// 게임 중간에 없어지는것들 관리
+		void Destory();
 
 		HWND GetHwnd() {
 			return mHwnd;
