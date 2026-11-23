@@ -15,6 +15,8 @@ namespace jh::graphcis {
 			None,
 		};
 
+		static Texture* Create(const std::wstring& name,UINT width, UINT height);
+
 		Texture();
 		~Texture();
 
@@ -24,9 +26,13 @@ namespace jh::graphcis {
 			return mWidth;
 		}
 
+		void SetWidth(UINT width) { mWidth = width; }
+
 		UINT GetHeight() {
 			return mHeight;
 		}
+
+		void SetHeight(UINT height) { mHeight = height; }
 
 		HDC GetHdc() {
 			return mHdc;
@@ -41,6 +47,7 @@ namespace jh::graphcis {
 		}
 
 	private:
+		bool mbAlpha; 
 		eTextureType mType;
 
 		Gdiplus::Image* mImage;

@@ -36,7 +36,7 @@ namespace jh {
 
 			// 게임 오브젝트 만들기 전에 리소스들 전부 Load 해두면 좋다.
 
-			mPlayer = object::Instantiate<Player>
+			/*mPlayer = object::Instantiate<Player>
 				(enums::eLayerType::Player);
 
 			mPlayer->GetComponent<Transform>()->SetScale(Vector2(2.0f, 2.0f));
@@ -66,7 +66,7 @@ namespace jh {
 
 			playerAnimator->GetCompleteEvent(L"FrontGiveWater") = std::bind(&PlayerScript::AttackEffect, plScript);
 
-			playerAnimator->PlayAnimation(L"Idle", false);
+			playerAnimator->PlayAnimation(L"Idle", false);*/
 
 			
 
@@ -79,62 +79,66 @@ namespace jh {
 
 			graphcis::Texture* catTexture = Resources::Find<graphcis::Texture>(L"Cat");
 
-			catAnimator->CreateAnimation(
-				L"DownWalk", catTexture,
-				Vector2(0.0f, 0.0f), Vector2(32.0f, 32.0f),
-				Vector2::Zero,
-				4, 0.5f
-			);
+			//catAnimator->CreateAnimation(
+			//	L"DownWalk", catTexture,
+			//	Vector2(0.0f, 0.0f), Vector2(32.0f, 32.0f),
+			//	Vector2::Zero,
+			//	4, 0.5f
+			//);
 
-			catAnimator->CreateAnimation(
-				L"RightWalk", catTexture,
-				Vector2(0.0f, 32.0f), Vector2(32.0f, 32.0f),
-				Vector2::Zero,
-				4, 0.5f
-			);
+			//catAnimator->CreateAnimation(
+			//	L"RightWalk", catTexture,
+			//	Vector2(0.0f, 32.0f), Vector2(32.0f, 32.0f),
+			//	Vector2::Zero,
+			//	4, 0.5f
+			//);
 
-			catAnimator->CreateAnimation(
-				L"UpWalk", catTexture,
-				Vector2(0.0f, 64.0f), Vector2(32.0f, 32.0f),
-				Vector2::Zero,
-				4, 0.5f
-			);
+			//catAnimator->CreateAnimation(
+			//	L"UpWalk", catTexture,
+			//	Vector2(0.0f, 64.0f), Vector2(32.0f, 32.0f),
+			//	Vector2::Zero,
+			//	4, 0.5f
+			//);
 
-			catAnimator->CreateAnimation(
-				L"LeftWalk", catTexture,
-				Vector2(0.0f, 96.0f), Vector2(32.0f, 32.0f),
-				Vector2::Zero,
-				4, 0.5f
-			);
+			//catAnimator->CreateAnimation(
+			//	L"LeftWalk", catTexture,
+			//	Vector2(0.0f, 96.0f), Vector2(32.0f, 32.0f),
+			//	Vector2::Zero,
+			//	4, 0.5f
+			//);
 
-			catAnimator->CreateAnimation(
-				L"SitDown", catTexture,
-				Vector2(0.0f, 128.0f), Vector2(32.0f, 32.0f),
-				Vector2::Zero,
-				4, 0.5f
-			);
+			//catAnimator->CreateAnimation(
+			//	L"SitDown", catTexture,
+			//	Vector2(0.0f, 128.0f), Vector2(32.0f, 32.0f),
+			//	Vector2::Zero,
+			//	4, 0.5f
+			//);
 
-			catAnimator->CreateAnimation(
-				L"Grooming", catTexture,
-				Vector2(0.0f, 160.0f), Vector2(32.0f, 32.0f),
-				Vector2::Zero,
-				4, 0.5f
-			);
+			//catAnimator->CreateAnimation(
+			//	L"Grooming", catTexture,
+			//	Vector2(0.0f, 160.0f), Vector2(32.0f, 32.0f),
+			//	Vector2::Zero,
+			//	4, 0.5f
+			//);
 
-			catAnimator->CreateAnimation(
-				L"LayDown", catTexture,
-				Vector2(0.0f, 192.0f), Vector2(32.0f, 32.0f),
-				Vector2::Zero,
-				4, 0.5f
-			);
+			//catAnimator->CreateAnimation(
+			//	L"LayDown", catTexture,
+			//	Vector2(0.0f, 192.0f), Vector2(32.0f, 32.0f),
+			//	Vector2::Zero,
+			//	4, 0.5f
+			//);
 
-			catAnimator->PlayAnimation(L"SitDown", false);
+			//catAnimator->PlayAnimation(L"SitDown", false);
+
+			catAnimator->CreateAnimationByFolder(L"MushroomIdle", L"..\\Resources\\Mushroom", Vector2::Zero, 0.1f);
+
+			catAnimator->PlayAnimation(L"MushroomIdle");
 
 			cat->GetComponent<Transform>()->SetPosition(Vector2(200.0f,200.0f));
 
 			cat->GetComponent<Transform>()->SetScale(Vector2(2.0f, 2.0f));
 
-			cameraComp->SetTarget(cat);
+			//cameraComp->SetTarget(mPlayer);
 				
 			Scene::Initialize();
 		}

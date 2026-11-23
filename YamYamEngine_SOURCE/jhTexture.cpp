@@ -1,13 +1,44 @@
 #include "jhTexture.h"
 #include "jhApplication.h"
+#include "jhResources.h"
 
 // 해당 전역변수가 존재함을 알리는 키워드 extern
 extern jh::Application application;
 
 namespace jh::graphcis {
+
+	Texture* Texture::Create(const std::wstring& name,UINT width, UINT height) {
+		Texture* image = Resources::Find<Texture>(name);
+	
+		if (image) 
+			return image;
+
+		image = new Texture();
+		image->SetName(name);
+		image->SetWidth(width);
+		image->SetHeight(height);
+
+		HDC hdc = application.GetHdc();
+		HWND hwnd = application.GetHwnd();
+
+		// 윈도우 해상도에 맞는 백버퍼(도화지) 생성
+		image->mBitmap = CreateCompatibleBitmap(hdc, width, height);
+
+		// 백버퍼를 가르킬 DC 생성
+		image->mHdc = CreateCompatibleDC(hdc);
+
+		HBITMAP oldBitmap = (HBITMAP)SelectObject(image->mHdc,image->mBitmap);
+		DeleteObject(oldBitmap);
+
+		Resources::Insert(name,image);
+
+		return image;
+	}
+
 	Texture::Texture() 
 		// 부모 도 초기화 해야지 에러 안남
 		:Resource(enums::eResourceType::Textrue)
+		,mbAlpha(false)
 	{
 
 	}

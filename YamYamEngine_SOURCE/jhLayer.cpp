@@ -17,24 +17,46 @@ namespace jh {
 
 	void Layer::Initialize() {
 		for (GameObject* gameObj : mGameObjects) {
+
 			gameObj->Initialize();
 		}
 	}
 
 	void Layer::Update() {
 		for (GameObject* gameObj : mGameObjects) {
+			GameObject::eState state = gameObj->GetActive();
+			if (state == GameObject::eState::Paused ||
+				state == GameObject::eState::Dead
+				) {
+				continue;
+			}
+			
 			gameObj->Update();
 		}
 	}
 
 	void Layer::LateUpdate() {
 		for (GameObject* gameObj : mGameObjects) {
+			GameObject::eState state = gameObj->GetActive();
+			if (state == GameObject::eState::Paused ||
+				state == GameObject::eState::Dead
+				) {
+				continue;
+			}
+			
 			gameObj->LateUpdate();
 		}
 	}
 
 	void Layer::Render(HDC hdc) {
 		for (GameObject* gameObj : mGameObjects) {
+			GameObject::eState state = gameObj->GetActive();
+			if (state == GameObject::eState::Paused ||
+				state == GameObject::eState::Dead
+				) {
+				continue;
+			}
+			
 			gameObj->Render(hdc);
 		}
 	}
