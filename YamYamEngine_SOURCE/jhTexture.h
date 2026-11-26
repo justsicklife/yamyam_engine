@@ -46,6 +46,10 @@ namespace jh::graphcis {
 			return mImage; 
 		}
 
+		bool IsAlpha() { 
+			return mbAlpha; 
+		}
+
 	private:
 		bool mbAlpha; 
 		eTextureType mType;

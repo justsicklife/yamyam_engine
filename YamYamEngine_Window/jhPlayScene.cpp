@@ -68,7 +68,13 @@ namespace jh {
 
 			playerAnimator->PlayAnimation(L"Idle", false);*/
 
-			
+			GameObject* background = object::Instantiate<GameObject>(enums::eLayerType::BackGround);
+
+			SpriteRenderer* bgSr = background->AddComponent<SpriteRenderer>();
+
+			graphcis::Texture* bgTexture = Resources::Find<graphcis::Texture>(L"Cat");
+
+			bgSr->SetTexture(bgTexture);
 
 			/// Cat
 			Cat* cat = object::Instantiate<Cat>(enums::eLayerType::Animal);
