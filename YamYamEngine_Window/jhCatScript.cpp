@@ -13,6 +13,7 @@ namespace jh {
 		, mTime(0.0f)
 		, mDirection(eDirection::End)
 		, mDeathTime(0.0f)
+		,mDest(Vector2::Zero)
 	{
 	}
 	CatScript::~CatScript()
@@ -61,14 +62,29 @@ namespace jh {
 
 		mTime += Time::DeltaTime();
 
-		if (mTime > 3.0f)
-		{
-			mState = CatScript::eState::Walk;
-			int direction = rand() % 4;
-			mDirection = (eDirection)direction;
-			PlayWalkAnimationByDirection(mDirection);
-			mTime = 0.0f;
+		if (mTime >= 2.0f) {
+			object::Destory(GetOwner());
 		}
+
+		Transform* tr = GetOwner()->GetComponent<Transform>();
+		Vector2 pos = tr->GetPosition();
+
+		Transform* plTr = mPlayer->GetComponent<Transform>();
+
+		Vector2 dest = mDest - plTr->GetPosition();
+
+		pos += dest.normalize() * (100.0f * Time::DeltaTime());
+
+		tr->SetPosition(pos);
+
+		//if (mTime > 3.0f)
+		//{
+		//	mState = CatScript::eState::Walk;
+		//	int direction = rand() % 4;
+		//	mDirection = (eDirection)direction;
+		//	PlayWalkAnimationByDirection(mDirection);
+		//	mTime = 0.0f;
+		//}
 	}
 	void CatScript::move()
 	{

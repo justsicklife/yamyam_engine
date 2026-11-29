@@ -32,6 +32,10 @@ namespace jh {
 		void LateUpdate() override;
 		void Render(HDC hdc) override;
 
+		void SetPlayer(GameObject* player) { mPlayer = player; }
+
+		Vector2 mDest;
+
 	private:
 		void sitDown();
 		void move();
@@ -45,5 +49,7 @@ namespace jh {
 		eDirection mDirection;
 		float mTime;
 		float mDeathTime;
+
+		GameObject* mPlayer;
 	};
 }
