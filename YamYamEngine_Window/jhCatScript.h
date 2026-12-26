@@ -51,5 +51,6 @@ namespace jh {
 		float mDeathTime;
 
 		GameObject* mPlayer;
+		float mRadian;
 	};
 }

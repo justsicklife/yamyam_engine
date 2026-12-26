@@ -14,6 +14,7 @@ namespace jh {
 		, mDirection(eDirection::End)
 		, mDeathTime(0.0f)
 		,mDest(Vector2::Zero)
+		,mRadian(0.0f)
 	{
 	}
 	CatScript::~CatScript()
@@ -60,7 +61,7 @@ namespace jh {
 	void CatScript::sitDown()
 	{
 
-		mTime += Time::DeltaTime();
+	/*	mTime += Time::DeltaTime();
 
 		if (mTime >= 2.0f) {
 			object::Destory(GetOwner());
@@ -73,18 +74,18 @@ namespace jh {
 
 		Vector2 dest = mDest - plTr->GetPosition();
 
+		dest.normalize();
+
+		float rotDegree = Vector2::Dot(dest, Vector2::Right);
+
+		rotDegree = acosf(rotDegree);
+
+		rotDegree = ConvertDegree(rotDegree);
+
 		pos += dest.normalize() * (100.0f * Time::DeltaTime());
 
-		tr->SetPosition(pos);
+		tr->SetPosition(pos);*/
 
-		//if (mTime > 3.0f)
-		//{
-		//	mState = CatScript::eState::Walk;
-		//	int direction = rand() % 4;
-		//	mDirection = (eDirection)direction;
-		//	PlayWalkAnimationByDirection(mDirection);
-		//	mTime = 0.0f;
-		//}
 	}
 	void CatScript::move()
 	{

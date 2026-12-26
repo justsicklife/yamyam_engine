@@ -18,7 +18,10 @@
     <ClInclude Include="$(MSBuildThisFileDirectory)jhAnimation.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)jhAnimator.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)jhApplication.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)jhBoxCollider2D.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)jhCamera.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)jhCircleCollider2D.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)jhCollider.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)jhComponent.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)jhEntity.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)jhGameObject.h" />
@@ -39,10 +42,14 @@
     <ClInclude Include="$(MSBuildThisFileDirectory)jhEnums.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="$(MSBuildThisFileDirectory)jh%27Collider.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)jhAnimation.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)jhAnimator.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)jhApplication.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)jhBoxCollider2D.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)jhCamera.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)jhCircleCollider2D.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)jhCollider.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)jhComponent.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)jhEntity.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)jhGameObject.cpp" />

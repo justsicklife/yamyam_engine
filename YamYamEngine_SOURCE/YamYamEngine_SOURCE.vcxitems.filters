@@ -57,6 +57,15 @@
     </ClCompile>
     <ClCompile Include="$(MSBuildThisFileDirectory)jhAnimator.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)jhAnimation.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)jhCollider.cpp">
+      <Filter>Component\Collider</Filter>
+    </ClCompile>
+    <ClCompile Include="$(MSBuildThisFileDirectory)jhBoxCollider2D.cpp">
+      <Filter>Component\Collider</Filter>
+    </ClCompile>
+    <ClCompile Include="$(MSBuildThisFileDirectory)jhCircleCollider2D.cpp">
+      <Filter>Component\Collider</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="$(MSBuildThisFileDirectory)jhSceneManager.h">
@@ -124,6 +133,15 @@
     </ClInclude>
     <ClInclude Include="$(MSBuildThisFileDirectory)jhAnimator.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)jhAnimation.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)jhCollider.h">
+      <Filter>Component\Collider</Filter>
+    </ClInclude>
+    <ClInclude Include="$(MSBuildThisFileDirectory)jhBoxCollider2D.h">
+      <Filter>Component\Collider</Filter>
+    </ClInclude>
+    <ClInclude Include="$(MSBuildThisFileDirectory)jhCircleCollider2D.h">
+      <Filter>Component\Collider</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Scene">
@@ -167,6 +185,9 @@
     </Filter>
     <Filter Include="Renderer">
       <UniqueIdentifier>{6f51153f-60ac-4a29-88a7-658cdc62532a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Component\Collider">
+      <UniqueIdentifier>{30008b59-4267-4664-97fe-7cc60d3c272f}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>

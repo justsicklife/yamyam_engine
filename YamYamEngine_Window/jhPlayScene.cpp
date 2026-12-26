@@ -14,6 +14,7 @@
 #include "jhAnimator.h"
 #include "jhCat.h"
 #include "jhCatScript.h"
+#include "jhBoxCollider2D.h"
 
 namespace jh {
 
@@ -37,6 +38,9 @@ namespace jh {
 
 			mPlayer->GetComponent<Transform>()->SetScale(Vector2(1.0f, 1.0f));
 			mPlayer->GetComponent<Transform>()->SetPosition(Vector2(360.0f,200.0f));
+		 	BoxCollider2D*  collider = mPlayer->AddComponent<BoxCollider2D>();
+
+			collider->SetOffset(Vector2(-50.0f, -50.0f));
 
 			PlayerScript* plScript = mPlayer->AddComponent<PlayerScript>();
 
@@ -62,6 +66,23 @@ namespace jh {
 
 			playerAnimator->PlayAnimation(L"Idle", false);
 				
+			GameObject* cat = object::Instantiate<GameObject>(enums::eLayerType::Animal);
+
+			cat->AddComponent<CatScript>();
+
+			BoxCollider2D* boxCatCollider = cat->AddComponent<BoxCollider2D>();
+
+			boxCatCollider->SetOffset(Vector2(-50.0f, -50.0f));
+
+			Animator* catAnimator = cat->AddComponent<Animator>();
+
+			catAnimator->CreateAnimationByFolder(L"MushroomIdle", L"..\\Resources\\Mushroom", Vector2::Zero, 0.1f);
+
+			catAnimator->PlayAnimation(L"MushroomIdle", true);
+
+			cat->GetComponent<Transform>()->SetPosition(Vector2(200.0f, 200.0f));
+			cat->GetComponent<Transform>()->SetScale(Vector2(1.0f, 1.0f));
+
 			Scene::Initialize();
 		}
 	}

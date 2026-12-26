@@ -95,7 +95,6 @@ namespace jh {
 					, RGB(255, 0, 255)
 				);
 			}
-
 		} 
 		else if (type == graphcis::Texture::eTextureType::Png) {
 			

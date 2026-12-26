@@ -136,22 +136,22 @@ namespace jh {
 			//Vector2 mousePos = Input::GetMousePosition();
 		}
 
-		//if (Input::GetKey(eKeyCode::Right)) {
-		//	mState = PlayerScript::eState::Walk;
-		//	mAnimator->PlayAnimation(L"RightWalk");
-		//}
-		//if (Input::GetKey(eKeyCode::Left)) {
-		//	mState = PlayerScript::eState::Walk;
-		//	mAnimator->PlayAnimation(L"LeftWalk");
-		//}
-		//if (Input::GetKey(eKeyCode::Up)) {
-		//	mState = PlayerScript::eState::Walk;
-		//	mAnimator->PlayAnimation(L"UpWalk");
-		//}
-		//if (Input::GetKey(eKeyCode::Down)) {
-		//	mState = PlayerScript::eState::Walk;
-		//	mAnimator->PlayAnimation(L"DownWalk");
-		//}
+		if (Input::GetKey(eKeyCode::Right)) {
+			mState = PlayerScript::eState::Walk;
+			mAnimator->PlayAnimation(L"RightWalk");
+		}
+		if (Input::GetKey(eKeyCode::Left)) {
+			mState = PlayerScript::eState::Walk;
+			mAnimator->PlayAnimation(L"LeftWalk");
+		}
+		if (Input::GetKey(eKeyCode::Up)) {
+			mState = PlayerScript::eState::Walk;
+			mAnimator->PlayAnimation(L"UpWalk");
+		}
+		if (Input::GetKey(eKeyCode::Down)) {
+			mState = PlayerScript::eState::Walk;
+			mAnimator->PlayAnimation(L"DownWalk");
+		}
 	
 	}
 	void PlayerScript::move()
